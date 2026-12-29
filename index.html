@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Low Market's - Multi-Shop Offer Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandYellow: '#FFD600',
+                        brandAmber: '#FFC107',
+                        brandBlack: '#111111',
+                    },
+                    fontFamily: {
+                        tamil: ['"Noto Sans Tamil"', '"Inter"', 'sans-serif'],
+                        brand: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Tamil', 'Inter', sans-serif;
+            background-color: #e4e4e7;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .fade-in { animation: fadeIn 0.2s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        #appSplash {
+            transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+        }
+        #appSplash.splash-hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .cart-qty-input::-webkit-outer-spin-button,
+        .cart-qty-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .cart-qty-input {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="text-brandBlack min-h-screen flex justify-center bg-zinc-200">
+
+    <div id="appSplash" class="fixed inset-0 z-50 bg-brandYellow flex flex-col items-center justify-center p-6 text-center select-none overflow-hidden">
+        <h2 class="font-brand font-black text-4xl text-brandBlack tracking-tight leading-none">
+            Low Market's
+        </h2>
+        <div class="w-16 h-1 bg-brandBlack rounded-full my-3"></div>
+        <p class="text-sm font-extrabold text-brandBlack/90">
+            உள்ளூர் கடைகளின் நேரடி ஆஃபர் சந்தை
+        </p>
+        <p class="text-xs font-bold text-brandBlack/70 mt-1">
+            Local Offer Marketplace
+        </p>
+        <button onclick="hideAppSplash()" class="mt-8 text-[11px] font-bold bg-brandBlack text-brandYellow px-5 py-2 rounded-full shadow-lg active:scale-95 transition">
+            Skip / உள்ளே செல்ல →
+        </button>
+    </div>
+
+    <div class="w-full max-w-md bg-zinc-50 min-h-screen shadow-2xl relative flex flex-col">
+
+        <header class="sticky top-0 z-40 bg-brandYellow px-4 pt-3 pb-3 shadow-md border-b-2 border-brandBlack">
+            <div class="flex items-center justify-between gap-2">
+                <div class="cursor-pointer select-none" onclick="switchPortal('customer')">
+                    <h1 class="font-brand font-black text-2xl tracking-tight text-brandBlack leading-none">
+                        Low Market's
+                    </h1>
+                    <p class="text-[10px] font-bold text-brandBlack/80 mt-0.5 flex items-center gap-1">
+                        உள்ளூர் கடைகளின் நேரடி ஆஃபர் சந்தை
+                        <span id="liveSyncDot" class="inline-block w-2 h-2 rounded-full bg-green-600" title="Live Database Connected"></span>
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <button id="headerCartBtn" onclick="openCartModal()" class="relative bg-brandBlack text-brandYellow p-2 rounded-xl flex items-center justify-center shadow active:scale-95 transition">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        <span id="cartCountBadge" class="hidden absolute -top-1.5 -right-1.5 bg-red-600 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-white">0</span>
+                    </button>
+                    <span id="activePortalBadge" class="bg-brandBlack text-brandYellow text-[10px] font-extrabold px
